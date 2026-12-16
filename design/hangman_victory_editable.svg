@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101b2d"/><stop offset="1" stop-color="#203247"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b2c40"/><stop offset="1" stop-color="#142638"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff29b"/><stop offset=".5" stop-color="#f7c94d"/><stop offset="1" stop-color="#b77a1d"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#18b9d3"/><stop offset="1" stop-color="#17c68b"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <!-- Background and device -->
+  <rect width="390" height="844" rx="0" fill="#0e1728"/>
+  <rect x="14" y="8" width="362" height="828" rx="35" fill="url(#bg)" stroke="#405267" stroke-width="4"/>
+  <rect x="18" y="12" width="354" height="820" rx="31" fill="none" stroke="#17283b" stroke-width="1"/>
+  <!-- Status bar -->
+  <text x="47" y="49" fill="#f4f7fb" font-family="Arial,sans-serif" font-size="15" font-weight="700">9:41</text>
+  <g fill="none" stroke="#f4f7fb" stroke-width="2" stroke-linecap="round">
+    <path d="M295 44v-5 M300 44v-8 M305 44v-11" />
+    <path d="M312 38q8-9 16 0 M315 41q5-5 10 0"/>
+    <rect x="333" y="34" width="23" height="12" rx="2"/><path d="M357 38v4"/>
+  </g>
+  <!-- Header -->
+  <rect x="18" y="65" width="354" height="83" fill="#1b2a3d"/>
+  <path d="M18 148H372" stroke="#405268"/>
+  <rect x="36" y="88" width="30" height="30" rx="8" fill="#293c52" stroke="#52667c"/>
+  <path d="M54 96l-7 7 7 7" fill="none" stroke="#f4f7fb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="195" y="109" text-anchor="middle" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="17" font-weight="700">MATCH COMPLETE</text>
+  <rect x="324" y="88" width="30" height="30" rx="8" fill="#293c52" stroke="#52667c"/>
+  <path d="M333 96h12l-1 10q-5 8-10 0z M339 106v5m-5 0h10" fill="none" stroke="#f4f7fb" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Main card -->
+  <rect x="34" y="168" width="322" height="574" rx="18" fill="url(#panel)" stroke="#36566a" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="34" y="168" width="322" height="574" rx="18" fill="none" stroke="#2bc99c" stroke-opacity=".32" stroke-width="1.5"/>
+  <!-- Confetti -->
+  <g opacity=".9">
+    <path d="M48 190l8 4-4 8-8-4z M81 174l7 6-4 7-7-6z M320 188l8-5 4 8-8 5z M344 226l8 4-4 8-8-4z" fill="#29c6b0"/>
+    <path d="M115 174l7 3-3 8-7-3z M280 178l7 4-4 8-7-4z M64 248l8 3-3 8-8-3z M335 280l8 3-3 8-8-3z" fill="#f4c64c"/>
+    <path d="M48 303q10-4 7-14 M342 323q-9 0-8-10 M92 218q9 0 8-9 M292 218q-9 0-8-9" fill="none" stroke="#e9bd4b" stroke-width="3"/>
+    <path d="M78 277l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M306 252l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe78a"/>
+  </g>
+  <!-- Victory medal -->
+  <g filter="url(#glow)">
+    <circle cx="195" cy="282" r="48" fill="url(#gold)" stroke="#ffe88a" stroke-width="3"/>
+    <circle cx="195" cy="282" r="37" fill="none" stroke="#9c6c1d" stroke-width="2"/>
+    <path d="M157 254q-15 9-17 29l12-2 7 10 6-24 M233 254q15 9 17 29l-12-2-7 10-6-24" fill="none" stroke="#d8a73c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M184 273h22l-2 18q-9 13-18 0z M195 264l4 7 8 1-6 6 1 8-7-4-7 4 1-8-6-6 8-1z" fill="#fbe58a" stroke="#9d6b18" stroke-width="1.5"/>
+    <path d="M168 317l-8 28 19-8 8 16 8-25 M222 317l8 28-19-8-8 16-8-25" fill="#d69f2e" stroke="#f5d46b" stroke-width="2"/>
+  </g>
+  <path d="M139 332l-20 13 17 4-2 13 61-9 61 9-2-13 17-4-20-13z" fill="#16a879" stroke="#47e1a7" stroke-width="2"/>
+  <text x="195" y="350" text-anchor="middle" fill="#fff3a7" font-family="Arial,sans-serif" font-size="16" font-weight="700">VICTORY!</text>
+  <text x="195" y="410" text-anchor="middle" fill="#55e8ad" font-family="Arial,sans-serif" font-size="27" font-weight="800">YOU SOLVED IT!</text>
+  <text x="195" y="437" text-anchor="middle" fill="#b7c4d3" font-family="Arial,sans-serif" font-size="14">You guessed the secret word correctly!</text>
+  <!-- Word -->
+  <rect x="30" y="462" width="330" height="74" rx="13" fill="#102b3a" stroke="#25c9a3" stroke-width="2"/>
+  <g fill="#1d4050" stroke="#39d9b2" stroke-width="2">
+    <rect x="47" y="474" width="31" height="34" rx="6"/><rect x="88" y="474" width="31" height="34" rx="6"/>
+    <rect x="129" y="474" width="31" height="34" rx="6"/><rect x="170" y="474" width="31" height="34" rx="6"/>
+    <rect x="211" y="474" width="31" height="34" rx="6"/><rect x="252" y="474" width="31" height="34" rx="6"/>
+    <rect x="293" y="474" width="31" height="34" rx="6"/>
+  </g>
+  <g fill="#f6fbff" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="62.5" y="499">F</text><text x="103.5" y="499">L</text><text x="144.5" y="499">U</text><text x="185.5" y="499">T</text><text x="226.5" y="499">T</text><text x="267.5" y="499">E</text><text x="308.5" y="499">R</text>
+  </g>
+  <rect x="70" y="525" width="250" height="29" rx="15" fill="#26394d" stroke="#52677c"/>
+  <text x="195" y="544" text-anchor="middle" fill="#bdc9d6" font-family="Arial,sans-serif" font-size="11.5">Category: Tech &amp; Coding  •  4 Attempts Left</text>
+  <!-- Stats cards -->
+  <g fill="#26384c" stroke="#50647a" stroke-width="1">
+    <rect x="48" y="572" width="139" height="68" rx="9"/><rect x="200" y="572" width="139" height="68" rx="9"/>
+    <rect x="48" y="650" width="139" height="68" rx="9"/><rect x="200" y="650" width="139" height="68" rx="9"/>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <text x="61" y="596" fill="#d7e0e9" font-size="12">🔥 Streak</text>
+    <text x="61" y="622" fill="#f3d36c" font-size="15" font-weight="700">4 Wins in a Row</text>
+    <text x="213" y="596" fill="#d7e0e9" font-size="12">⭐ Score</text>
+    <text x="213" y="622" fill="#f3d36c" font-size="15" font-weight="700">+150 XP</text>
+    <text x="61" y="674" fill="#d7e0e9" font-size="12">❤️ Lives Left</text>
+    <text x="61" y="700" fill="#f5f8fb" font-size="15" font-weight="700">4 / 6 Remaining</text>
+    <text x="213" y="674" fill="#d7e0e9" font-size="12">⏱ Time</text>
+    <text x="213" y="700" fill="#f5f8fb" font-size="15" font-weight="700">0:48 min</text>
+  </g>
+  <!-- Level progress -->
+  <rect x="48" y="700" width="291" height="49" rx="9" fill="#26384c" stroke="#50647a"/>
+  <text x="61" y="720" fill="#f0f5fa" font-family="Arial,sans-serif" font-size="12" font-weight="700">Level 4</text>
+  <text x="325" y="720" text-anchor="end" fill="#49d8a6" font-family="Arial,sans-serif" font-size="12" font-weight="700">+150 XP</text>
+  <rect x="61" y="730" width="265" height="7" rx="4" fill="#43566b"/>
+  <rect x="61" y="730" width="190" height="7" rx="4" fill="url(#green)"/>
+  <!-- Editable action buttons -->
+  <rect x="36" y="762" width="318" height="36" rx="9" fill="url(#green)" stroke="#39d9dc" stroke-width="1.5"/>
+  <path d="M128 780a8 8 0 1 1 2 6 M128 780v-6m0 6h6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="211" y="785" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="15" font-weight="700">PLAY AGAIN</text>
+  <rect x="36" y="805" width="318" height="29" rx="8" fill="#1c2d40" stroke="#52677c" stroke-width="1"/>
+  <path d="M130 820l8-7 8 7v8h-6v-6h-4v6h-6z" fill="none" stroke="#f3f7fb" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="211" y="825" text-anchor="middle" fill="#f3f7fb" font-family="Arial,sans-serif" font-size="13" font-weight="700">BACK TO HOME</text>
+</svg>
