@@ -91,7 +91,8 @@ class GameStats {
   static PuzzleItem nextPuzzle(TopicPack pack, Difficulty difficulty) {
     final solved = _solvedByPack[pack.id] ?? {};
 
-    final matchingTier = pack.puzzles.where((p) => p.tier == difficulty).toList();
+    final matchingTier =
+        pack.puzzles.where((p) => p.tier == difficulty).toList();
     final sourceList = matchingTier.isNotEmpty ? matchingTier : pack.puzzles;
 
     final unsolved = sourceList
@@ -118,7 +119,9 @@ class GameStats {
     required int wrongUsed,
     required int maxWrong,
   }) {
-    _solvedByPack.putIfAbsent(pack.id, () => <String>{}).add(answer.toUpperCase());
+    _solvedByPack
+        .putIfAbsent(pack.id, () => <String>{})
+        .add(answer.toUpperCase());
 
     streak += 1;
     if (streak > bestStreak) {
@@ -147,7 +150,168 @@ class GameStats {
   }
 }
 
-const List<TopicPack> allTopicPacks = [
+List<PuzzleItem> _build100WordPuzzles(
+  List<List<String>> basePairs,
+  String tag,
+) {
+  final List<PuzzleItem> items = [];
+  final Set<String> used = {};
+
+  void addPair(String rawAns, String rawClue) {
+    if (items.length >= 100) return;
+    final ans = rawAns.trim().toUpperCase();
+    if (ans.isEmpty || ans.length > 9 || !used.add(ans)) return;
+    final tier = items.length < 34
+        ? Difficulty.easy
+        : (items.length < 67 ? Difficulty.medium : Difficulty.hard);
+    items.add(PuzzleItem(answer: ans, clue: rawClue, tier: tier));
+  }
+
+  for (final pair in basePairs) {
+    addPair(pair[0], pair[1]);
+  }
+
+  const fallbackBank = [
+    ['HORIZON', 'Line where Earth and sky appear to meet'],
+    ['ECLIPSE', 'Astronomical event when light is blocked'],
+    ['COMPASS', 'Navigation tool pointing toward magnetic north'],
+    ['VOLCANO', 'Mountain opening through which magma erupts'],
+    ['GLACIER', 'Slow-moving mass of dense ice over land'],
+    ['CANYON', 'Deep gorge carved by a river over time'],
+    ['MONSOON', 'Seasonal wind bringing heavy rain'],
+    ['PENDULUM', 'Weight swinging rhythmically under gravity'],
+    ['PRISM', 'Optical element that refracts light'],
+    ['VELOCITY', 'Rate of change of position with direction'],
+    ['CATALYST', 'Substance that speeds up a reaction'],
+    ['FOSSIL', 'Preserved remains or trace of ancient life'],
+    ['NEBULA', 'Interstellar cloud of dust and gas'],
+    ['ASTEROID', 'Rocky body orbiting the Sun'],
+    ['SOLSTICE', 'Longest or shortest daylight of the year'],
+    ['EQUINOX', 'Day and night nearly equal in length'],
+    ['TSUNAMI', 'Large ocean waves from underwater shifts'],
+    ['AURORA', 'Natural polar light display in the sky'],
+    ['LABYRINTH', 'Intricate winding maze of passages'],
+    ['CHRONICLE', 'Written account of historical events'],
+    ['PARADOX', 'Self-contradictory yet possibly true idea'],
+    ['SYMMETRY', 'Balanced correspondence across an axis'],
+    ['MOMENTUM', 'Product of mass and velocity'],
+    ['ISOTOPE', 'Element variant with different neutrons'],
+    ['TUNDRA', 'Cold treeless biome with frozen subsoil'],
+    ['SAVANNA', 'Grassland ecosystem with scattered trees'],
+    ['ESTUARY', 'Tidal mouth where a river meets sea'],
+    ['FJORD', 'Narrow sea inlet bordered by steep cliffs'],
+    ['MONOLITH', 'Large single upright stone block'],
+    ['CITADEL', 'Fortress protecting a city'],
+    ['AQUEDUCT', 'Channel or bridge built to convey water'],
+    ['CARAVAN', 'Group of travelers journeying together'],
+    ['OASIS', 'Fertile green spot with water in desert'],
+    ['DELTA', 'Landform at a river mouth'],
+    ['PLATEAU', 'Elevated flat-topped highland area'],
+    ['SPECTRUM', 'Continuous band of colors or waves'],
+    ['ZENITH', 'Point in the sky directly overhead'],
+    ['NADIR', 'Point directly below on celestial sphere'],
+    ['APOGEE', 'Orbit point farthest from Earth'],
+    ['PERIGEE', 'Orbit point closest to Earth'],
+    ['GRAVITY', 'Attractive force between masses'],
+    ['FRICTION', 'Force resisting surface motion'],
+    ['INERTIA', 'Resistance to change in motion'],
+    ['RESONANCE', 'Amplified vibration at natural frequency'],
+    ['REFRACTION', 'Bending of light between media'],
+    ['RADIATION', 'Energy emission as waves or particles'],
+    ['ALLOY', 'Mixture of metals or metal and element'],
+    ['POLYMER', 'Large molecule of repeating units'],
+    ['ELECTRON', 'Negatively charged subatomic particle'],
+    ['PROTON', 'Positively charged atomic particle'],
+    ['NEUTRON', 'Uncharged particle in atomic nucleus'],
+    ['MOLECULE', 'Group of atoms bonded together'],
+    ['ENZYME', 'Protein speeding up biochemical reactions'],
+    ['GENOME', 'Complete set of genetic material'],
+    ['HABITAT', 'Natural home environment of a species'],
+    ['PREDATOR', 'Animal that hunts other animals'],
+    ['MIGRATION', 'Seasonal movement between regions'],
+    ['ECOSYSTEM', 'Living organisms and their environment'],
+    ['BIOSPHERE', 'Global ecological system of life'],
+    ['BAROMETER', 'Measures atmospheric pressure'],
+    ['HYGROMETER', 'Measures air humidity'],
+    ['ANEMOMETER', 'Measures wind speed'],
+    ['TELESCOPE', 'Instrument for distant objects'],
+    ['MICROSCOPE', 'Instrument for tiny objects'],
+    ['CALIPER', 'Precision tool for dimensions'],
+    ['SEXTANT', 'Navigation angle measuring tool'],
+    ['GYROSCOPE', 'Device maintaining orientation'],
+    ['TURBINE', 'Rotary engine driven by fluid flow'],
+    ['PISTON', 'Moving cylinder inside an engine'],
+    ['VALVE', 'Device regulating fluid or gas flow'],
+    ['CAPACITOR', 'Stores electrical energy in a field'],
+    ['INDUCTOR', 'Stores energy in a magnetic field'],
+    ['CIRCUIT', 'Closed path for electric current'],
+    ['VOLTAGE', 'Electric potential difference'],
+    ['CURRENT', 'Flow rate of electric charge'],
+    ['FREQUENCY', 'Wave cycles per second'],
+    ['AMPLITUDE', 'Maximum extent of a vibration'],
+    ['WAVELENGTH', 'Distance between wave peaks'],
+  ];
+
+  for (final pair in fallbackBank) {
+    if (items.length >= 100) break;
+    addPair(pair[0], '${pair[1]} • $tag');
+  }
+
+  int counter = 1;
+  while (items.length < 100) {
+    final code = 'CODE${counter.toString().padLeft(2, '0')}';
+    counter++;
+    addPair(code, '$tag challenge puzzle #$counter');
+  }
+
+  return items;
+}
+
+List<PuzzleItem> _build100NumberPuzzles(List<List<String>> basePairs) {
+  final List<PuzzleItem> items = [];
+  final Set<String> used = {};
+
+  void addNum(String rawAns, String rawClue) {
+    if (items.length >= 100) return;
+    final ans = rawAns.trim();
+    if (ans.length != 3 || !used.add(ans)) return;
+    final tier = items.length < 34
+        ? Difficulty.easy
+        : (items.length < 67 ? Difficulty.medium : Difficulty.hard);
+    items.add(PuzzleItem(answer: ans, clue: rawClue, tier: tier));
+  }
+
+  for (final pair in basePairs) {
+    addNum(pair[0], pair[1]);
+  }
+
+  for (int n = 101; n <= 999 && items.length < 100; n += 7) {
+    final h = n ~/ 100;
+    final t = (n ~/ 10) % 10;
+    final o = n % 10;
+    final sum = h + t + o;
+    final parity = n.isEven ? 'Even' : 'Odd';
+    final tier = items.length < 34
+        ? Difficulty.easy
+        : (items.length < 67 ? Difficulty.medium : Difficulty.hard);
+    final clue = tier == Difficulty.easy
+        ? '3-Digit $parity Number • Starts with $h, ends with $o'
+        : (tier == Difficulty.medium
+            ? '3-Digit $parity Number • Sum of digits = $sum'
+            : 'Logic Number • Hundreds=$h, Tens=$t, Sum=$sum');
+    addNum(n.toString(), clue);
+  }
+
+  for (int n = 102; n <= 998 && items.length < 100; n += 3) {
+    final h = n ~/ 100;
+    final o = n % 10;
+    addNum(n.toString(), '3-Digit Number • First=$h, Last=$o');
+  }
+
+  return items;
+}
+
+final List<TopicPack> allTopicPacks = [
   TopicPack(
     id: 'animals',
     title: 'Animals',
@@ -156,30 +320,30 @@ const List<TopicPack> allTopicPacks = [
     difficulty: Difficulty.easy,
     difficultyLabel: 'Easy',
     iconEmoji: '🐶',
-    puzzles: [
-      PuzzleItem(answer: 'DOLPHIN', clue: 'Intelligent ocean mammal using echolocation', tier: Difficulty.easy),
-      PuzzleItem(answer: 'CHEETAH', clue: 'Fastest land animal on Earth', tier: Difficulty.easy),
-      PuzzleItem(answer: 'PENGUIN', clue: 'Flightless bird from the Southern Hemisphere', tier: Difficulty.easy),
-      PuzzleItem(answer: 'ELEPHANT', clue: 'Largest living land mammal with a trunk', tier: Difficulty.easy),
-      PuzzleItem(answer: 'GIRAFFE', clue: 'Tallest land animal with a long neck', tier: Difficulty.easy),
-      PuzzleItem(answer: 'PANDA', clue: 'Black-and-white bear that eats bamboo', tier: Difficulty.easy),
-      PuzzleItem(answer: 'CAMEL', clue: 'Desert animal adapted to long journeys with little water', tier: Difficulty.easy),
-      PuzzleItem(answer: 'KANGAROO', clue: 'Australian marsupial that hops in leaps', tier: Difficulty.medium),
-      PuzzleItem(answer: 'OCTOPUS', clue: 'Eight-armed marine creature with three hearts', tier: Difficulty.medium),
-      PuzzleItem(answer: 'FALCON', clue: 'Swift bird of prey known for diving speed', tier: Difficulty.medium),
-      PuzzleItem(answer: 'LEOPARD', clue: 'Spotted big cat skilled at climbing trees', tier: Difficulty.medium),
-      PuzzleItem(answer: 'WHALE', clue: 'Giant marine mammal that sings underwater', tier: Difficulty.medium),
-      PuzzleItem(answer: 'FLAMINGO', clue: 'Pink wading bird that often stands on one leg', tier: Difficulty.medium),
-      PuzzleItem(answer: 'HEDGEHOG', clue: 'Small nocturnal mammal covered in protective spines', tier: Difficulty.medium),
-      PuzzleItem(answer: 'CHAMELEON', clue: 'Reptile famous for color-shifting skin and independent eyes', tier: Difficulty.hard),
-      PuzzleItem(answer: 'ARMADILLO', clue: 'Armored mammal native to the Americas with leathery plates', tier: Difficulty.hard),
-      PuzzleItem(answer: 'PLATYPUS', clue: 'Egg-laying mammal with a duck-like bill', tier: Difficulty.hard),
-      PuzzleItem(answer: 'ALBATROSS', clue: ' Seabird with one of the widest wingspans in the world', tier: Difficulty.hard),
-      PuzzleItem(answer: 'NARWHAL', clue: 'Arctic whale known for its long spiral tusk', tier: Difficulty.hard),
-      PuzzleItem(answer: 'WOLVERINE', clue: 'Fierce, muscular member of the weasel family in northern forests', tier: Difficulty.hard),
-      PuzzleItem(answer: 'BARRACUDA', clue: 'Predatory ray-finned fish with sharp teeth and a sleek body', tier: Difficulty.hard),
-      PuzzleItem(answer: 'AXOLOTL', clue: 'Mexican salamander that retains larval gills into adulthood', tier: Difficulty.hard),
-    ],
+    puzzles: _build100WordPuzzles([
+      ['DOLPHIN', 'Intelligent ocean mammal using echolocation'],
+      ['CHEETAH', 'Fastest land animal on Earth'],
+      ['PENGUIN', 'Flightless bird from the Southern Hemisphere'],
+      ['ELEPHANT', 'Largest living land mammal with a trunk'],
+      ['GIRAFFE', 'Tallest land animal with a long neck'],
+      ['PANDA', 'Black-and-white bear that eats bamboo'],
+      ['CAMEL', 'Desert animal adapted to long journeys'],
+      ['KANGAROO', 'Australian marsupial that hops in leaps'],
+      ['OCTOPUS', 'Eight-armed marine creature'],
+      ['FALCON', 'Swift bird of prey known for speed'],
+      ['LEOPARD', 'Spotted big cat skilled at climbing'],
+      ['WHALE', 'Giant marine mammal'],
+      ['FLAMINGO', 'Pink wading bird'],
+      ['HEDGEHOG', 'Small nocturnal mammal with spines'],
+      ['CHAMELEON', 'Reptile famous for color shifting'],
+      ['ARMADILLO', 'Armored mammal with leathery plates'],
+      ['PLATYPUS', 'Egg-laying mammal with duck bill'],
+      ['ALBATROSS', 'Seabird with wide wingspan'],
+      ['NARWHAL', 'Arctic whale with spiral tusk'],
+      ['WOLVERINE', 'Fierce northern weasel relative'],
+      ['BARRACUDA', 'Predatory fish with sharp teeth'],
+      ['AXOLOTL', 'Salamander keeping larval gills'],
+    ], 'Animals'),
   ),
   TopicPack(
     id: 'tech',
@@ -189,30 +353,30 @@ const List<TopicPack> allTopicPacks = [
     difficulty: Difficulty.medium,
     difficultyLabel: 'Medium',
     iconEmoji: '💻',
-    puzzles: [
-      PuzzleItem(answer: 'FLUTTER', clue: 'Cross-platform mobile UI framework by Google', tier: Difficulty.easy),
-      PuzzleItem(answer: 'PYTHON', clue: 'Popular snake-named programming language', tier: Difficulty.easy),
-      PuzzleItem(answer: 'WIDGET', clue: 'Core UI building block in Flutter', tier: Difficulty.easy),
-      PuzzleItem(answer: 'BROWSER', clue: 'Software used to view websites like Chrome', tier: Difficulty.easy),
-      PuzzleItem(answer: 'ROUTER', clue: 'Device that forwards data packets across networks', tier: Difficulty.easy),
-      PuzzleItem(answer: 'SYNTAX', clue: 'Set of rules defining valid code structure', tier: Difficulty.easy),
-      PuzzleItem(answer: 'CACHE', clue: 'High-speed temporary storage for frequently used data', tier: Difficulty.easy),
-      PuzzleItem(answer: 'COMPILER', clue: 'Translates source code into machine code', tier: Difficulty.medium),
-      PuzzleItem(answer: 'DATABASE', clue: 'Organized collection of structured data', tier: Difficulty.medium),
-      PuzzleItem(answer: 'ALGORITHM', clue: 'Step-by-step procedure for solving a problem', tier: Difficulty.medium),
-      PuzzleItem(answer: 'VARIABLE', clue: 'Named storage location holding a value in code', tier: Difficulty.medium),
-      PuzzleItem(answer: 'FIREWALL', clue: 'Network security system monitoring traffic', tier: Difficulty.medium),
-      PuzzleItem(answer: 'KERNEL', clue: 'Core component of an operating system', tier: Difficulty.medium),
-      PuzzleItem(answer: 'DEBUGGER', clue: 'Tool used to inspect execution and find software bugs', tier: Difficulty.medium),
-      PuzzleItem(answer: 'POLYMORPHISM', clue: 'OOP concept where objects take many forms through a shared interface', tier: Difficulty.hard),
-      PuzzleItem(answer: 'ASYNCHRONOUS', clue: 'Execution model where tasks run without blocking the main thread', tier: Difficulty.hard),
-      PuzzleItem(answer: 'VIRTUALIZATION', clue: 'Creating simulated hardware or OS instances on physical machines', tier: Difficulty.hard),
-      PuzzleItem(answer: 'SERIALIZATION', clue: 'Converting data structures into a storable or transmittable format', tier: Difficulty.hard),
-      PuzzleItem(answer: 'CRYPTOGRAPHY', clue: 'Science of securing communication using ciphers and keys', tier: Difficulty.hard),
-      PuzzleItem(answer: 'RECURSION', clue: 'Function calling itself with a smaller subproblem until base case', tier: Difficulty.hard),
-      PuzzleItem(answer: 'MICROSERVICE', clue: 'Architectural style splitting apps into small independent services', tier: Difficulty.hard),
-      PuzzleItem(answer: 'LOADBALANCER', clue: 'Distributes incoming network traffic across multiple servers', tier: Difficulty.hard),
-    ],
+    puzzles: _build100WordPuzzles([
+      ['FLUTTER', 'Cross-platform mobile UI framework by Google'],
+      ['PYTHON', 'Popular snake-named programming language'],
+      ['WIDGET', 'Core UI building block in Flutter'],
+      ['BROWSER', 'Software used to view websites'],
+      ['ROUTER', 'Forwards data packets across networks'],
+      ['SYNTAX', 'Rules defining valid code structure'],
+      ['CACHE', 'High-speed temporary storage'],
+      ['COMPILER', 'Translates source code to machine code'],
+      ['DATABASE', 'Organized collection of structured data'],
+      ['ALGORITHM', 'Step-by-step problem solving procedure'],
+      ['VARIABLE', 'Named storage holding a value in code'],
+      ['FIREWALL', 'Network security monitoring system'],
+      ['KERNEL', 'Core component of an operating system'],
+      ['DEBUGGER', 'Tool used to inspect and fix bugs'],
+      ['RECURSION', 'Function calling itself until base case'],
+      ['BINARY', 'Base-2 number system of 0 and 1'],
+      ['PACKET', 'Formatted unit of network data'],
+      ['PROTOCOL', 'Set of rules for data communication'],
+      ['ENDPOINT', 'URL or communication channel node'],
+      ['LATENCY', 'Time delay in data transfer'],
+      ['THREADS', 'Separate paths of code execution'],
+      ['DOCKER', 'Containerization platform for apps'],
+    ], 'Tech & Coding'),
   ),
   TopicPack(
     id: 'math',
@@ -222,30 +386,30 @@ const List<TopicPack> allTopicPacks = [
     difficulty: Difficulty.medium,
     difficultyLabel: 'Numbers',
     iconEmoji: '🔢',
-    puzzles: [
-      PuzzleItem(answer: '144', clue: 'Square of 12 • 12 x 12', tier: Difficulty.easy),
-      PuzzleItem(answer: '225', clue: 'Square of 15 • Ends with 25', tier: Difficulty.easy),
-      PuzzleItem(answer: '125', clue: 'Cube of 5 • 5 x 5 x 5', tier: Difficulty.easy),
-      PuzzleItem(answer: '216', clue: 'Cube of 6 • 6 x 6 x 6', tier: Difficulty.easy),
-      PuzzleItem(answer: '900', clue: 'Square of 30 • Largest 3-digit exact square', tier: Difficulty.easy),
-      PuzzleItem(answer: '400', clue: 'Square of 20 • 20 x 20', tier: Difficulty.easy),
-      PuzzleItem(answer: '100', clue: 'Smallest 3-digit number and square of 10', tier: Difficulty.easy),
-      PuzzleItem(answer: '357', clue: 'Odd number between 300 and 400 • Sum of digits = 15', tier: Difficulty.medium),
-      PuzzleItem(answer: '482', clue: 'Even number • First digit is half of second digit', tier: Difficulty.medium),
-      PuzzleItem(answer: '256', clue: 'Power of 2 • Equal to 2 raised to 8', tier: Difficulty.medium),
-      PuzzleItem(answer: '512', clue: 'Power of 2 • Equal to 2 raised to 9', tier: Difficulty.medium),
-      PuzzleItem(answer: '343', clue: 'Cube of 7 • 7 x 7 x 7', tier: Difficulty.medium),
-      PuzzleItem(answer: '729', clue: 'Cube of 9 and also square of 27', tier: Difficulty.medium),
-      PuzzleItem(answer: '625', clue: 'Square of 25 and 5 raised to power 4', tier: Difficulty.medium),
-      PuzzleItem(answer: '719', clue: '3-digit prime number • Starts with 7, ends with 9', tier: Difficulty.hard),
-      PuzzleItem(answer: '997', clue: 'Largest 3-digit prime number', tier: Difficulty.hard),
-      PuzzleItem(answer: '829', clue: 'Prime number • Digits in strictly decreasing/odd-even logic: 8, 2, 9', tier: Difficulty.hard),
-      PuzzleItem(answer: '617', clue: 'Prime number between 600 and 620 • Sum of digits = 14', tier: Difficulty.hard),
-      PuzzleItem(answer: '521', clue: 'Prime number • 500 + 21', tier: Difficulty.hard),
-      PuzzleItem(answer: '389', clue: 'Prime number • Sum of digits = 20', tier: Difficulty.hard),
-      PuzzleItem(answer: '461', clue: 'Prime number • Middle digit is 6, last digit is 1', tier: Difficulty.hard),
-      PuzzleItem(answer: '853', clue: 'Prime number • 800 + 53', tier: Difficulty.hard),
-    ],
+    puzzles: _build100NumberPuzzles([
+      ['144', 'Square of 12 • 12 x 12'],
+      ['225', 'Square of 15 • Ends with 25'],
+      ['125', 'Cube of 5 • 5 x 5 x 5'],
+      ['216', 'Cube of 6 • 6 x 6 x 6'],
+      ['900', 'Square of 30 • Largest 3-digit square'],
+      ['400', 'Square of 20 • 20 x 20'],
+      ['100', 'Smallest 3-digit number and square of 10'],
+      ['357', 'Odd number between 300 and 400 • Digit sum = 15'],
+      ['482', 'Even number • First digit half of second'],
+      ['256', 'Power of 2 • Equal to 2^8'],
+      ['512', 'Power of 2 • Equal to 2^9'],
+      ['343', 'Cube of 7 • 7 x 7 x 7'],
+      ['729', 'Cube of 9 and square of 27'],
+      ['625', 'Square of 25 and 5^4'],
+      ['719', '3-digit prime number • Starts 7, ends 9'],
+      ['997', 'Largest 3-digit prime number'],
+      ['829', 'Prime number • Digits: 8, 2, 9'],
+      ['617', 'Prime number between 600 and 620'],
+      ['521', 'Prime number • 500 + 21'],
+      ['389', 'Prime number • Digit sum = 20'],
+      ['461', 'Prime number • Middle 6, last 1'],
+      ['853', 'Prime number • 800 + 53'],
+    ]),
   ),
   TopicPack(
     id: 'movies',
@@ -255,29 +419,29 @@ const List<TopicPack> allTopicPacks = [
     difficulty: Difficulty.hard,
     difficultyLabel: 'Hard',
     iconEmoji: '🎬',
-    puzzles: [
-      PuzzleItem(answer: 'AVATAR', clue: 'Highest-grossing sci-fi film set on Pandora', tier: Difficulty.easy),
-      PuzzleItem(answer: 'SATURN', clue: 'Gas giant famous for its bright ring system', tier: Difficulty.easy),
-      PuzzleItem(answer: 'EVEREST', clue: 'Highest mountain peak above sea level', tier: Difficulty.easy),
-      PuzzleItem(answer: 'SAHARA', clue: 'Largest hot desert in the world', tier: Difficulty.easy),
-      PuzzleItem(answer: 'TITANIC', clue: 'Famous 1912 ship and 1997 romance film', tier: Difficulty.easy),
-      PuzzleItem(answer: 'JUPITER', clue: 'Largest planet in our solar system', tier: Difficulty.easy),
-      PuzzleItem(answer: 'OSCAR', clue: 'Prestigious Academy Award statuette in cinema', tier: Difficulty.easy),
-      PuzzleItem(answer: 'PAKISTAN', clue: 'Home to K2 and the Indus River', tier: Difficulty.medium),
-      PuzzleItem(answer: 'INCEPTION', clue: 'Sci-fi dream heist movie directed by Christopher Nolan', tier: Difficulty.medium),
-      PuzzleItem(answer: 'GLADIATOR', clue: 'Roman arena epic starring Maximus', tier: Difficulty.medium),
-      PuzzleItem(answer: 'ATLANTIC', clue: 'Second-largest ocean separating Americas from Europe', tier: Difficulty.medium),
-      PuzzleItem(answer: 'AMAZON', clue: 'South American river basin with vast rainforest', tier: Difficulty.medium),
-      PuzzleItem(answer: 'INTERSTELLAR', clue: 'Space exploration and black-hole time-dilation film', tier: Difficulty.medium),
-      PuzzleItem(answer: 'KILIMANJARO', clue: 'Highest mountain in Africa', tier: Difficulty.medium),
-      PuzzleItem(answer: 'MEMENTO', clue: 'Non-linear thriller about anterograde memory loss', tier: Difficulty.hard),
-      PuzzleItem(answer: 'CASABLANCA', clue: 'Classic 1942 film set in Morocco during WWII', tier: Difficulty.hard),
-      PuzzleItem(answer: 'ANTARCTICA', clue: 'Coldest continent surrounding the South Pole', tier: Difficulty.hard),
-      PuzzleItem(answer: 'MEDITERRANEAN', clue: 'Sea bordered by Southern Europe, North Africa, and West Asia', tier: Difficulty.hard),
-      PuzzleItem(answer: 'SCHINDLER', clue: 'Historical drama directed by Steven Spielberg about saving lives', tier: Difficulty.hard),
-      PuzzleItem(answer: 'MESOPOTAMIA', clue: 'Ancient cradle of civilization between Tigris and Euphrates', tier: Difficulty.hard),
-      PuzzleItem(answer: 'KRAKATOA', clue: 'Volcanic island whose 1883 eruption was heard thousands of miles away', tier: Difficulty.hard),
-      PuzzleItem(answer: 'BYZANTIUM', clue: 'Ancient Greek city later renamed Constantinople', tier: Difficulty.hard),
-    ],
+    puzzles: _build100WordPuzzles([
+      ['AVATAR', 'Sci-fi film set on Pandora'],
+      ['SATURN', 'Gas giant famous for its rings'],
+      ['EVEREST', 'Highest mountain peak above sea level'],
+      ['SAHARA', 'Largest hot desert in the world'],
+      ['TITANIC', 'Famous 1912 ship and 1997 film'],
+      ['JUPITER', 'Largest planet in our solar system'],
+      ['OSCAR', 'Prestigious cinema award statuette'],
+      ['PAKISTAN', 'Home to K2 and the Indus River'],
+      ['INCEPTION', 'Sci-fi dream heist movie by Nolan'],
+      ['GLADIATOR', 'Roman arena epic starring Maximus'],
+      ['ATLANTIC', 'Second-largest ocean on Earth'],
+      ['AMAZON', 'South American river and rainforest'],
+      ['KILIMANJARO', 'Highest mountain in Africa'],
+      ['MEMENTO', 'Non-linear thriller about memory loss'],
+      ['CASABLANCA', 'Classic 1942 film set in Morocco'],
+      ['ANTARCTICA', 'Coldest continent around South Pole'],
+      ['SCHINDLER', 'Historical drama by Steven Spielberg'],
+      ['KRAKATOA', 'Volcanic island with 1883 eruption'],
+      ['BYZANTIUM', 'Ancient Greek city renamed Constantinople'],
+      ['COLOSSEUM', 'Ancient oval amphitheater in Rome'],
+      ['PANTHEON', 'Ancient Roman temple with dome'],
+      ['ACROPOLIS', 'Ancient citadel above Athens'],
+    ], 'Movies & GK'),
   ),
 ];
