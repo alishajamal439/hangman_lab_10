@@ -6,7 +6,13 @@ import 'result_screen.dart';
 
 class GameScreen extends StatefulWidget {
   final TopicPack pack;
-  const GameScreen({super.key, required this.pack});
+  final Difficulty difficulty;
+
+  const GameScreen({
+    super.key,
+    required this.pack,
+    this.difficulty = Difficulty.easy,
+  });
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -16,13 +22,14 @@ class _GameScreenState extends State<GameScreen> {
   late PuzzleItem _currentPuzzle;
   final Set<String> _guessed = {};
   final int _maxWrong = 6;
-  int _hintsLeft = 2;
+  late int _hintsLeft;
   late DateTime _startTime;
 
   @override
   void initState() {
     super.initState();
-    _currentPuzzle = GameStats.nextPuzzle(widget.pack);
+    _hintsLeft = GameStats.hintsForDifficulty(widget.difficulty);
+    _currentPuzzle = GameStats.nextPuzzle(widget.pack, widget.difficulty);
     _startTime = DateTime.now();
   }
 
@@ -46,6 +53,7 @@ class _GameScreenState extends State<GameScreen> {
       if (_isWon) {
         gainedXp = GameStats.recordWin(
           pack: widget.pack,
+          difficulty: widget.difficulty,
           answer: _target,
           wrongUsed: _wrongCount,
           maxWrong: _maxWrong,
@@ -68,6 +76,7 @@ class _GameScreenState extends State<GameScreen> {
               timeTaken: timeStr,
               gainedXp: gainedXp,
               pack: widget.pack,
+              difficulty: widget.difficulty,
             ),
           ),
         );
@@ -89,6 +98,7 @@ class _GameScreenState extends State<GameScreen> {
     final c = AppColors(isDark);
     final isWord = widget.pack.mode == GameMode.word;
     final livesLeft = (_maxWrong - _wrongCount).clamp(0, _maxWrong);
+    final canUseHint = _hintsLeft > 0 && !_isWon && !_isLost;
 
     return Scaffold(
       body: SafeArea(
@@ -126,17 +136,20 @@ class _GameScreenState extends State<GameScreen> {
                   ),
                   const Spacer(),
                   GestureDetector(
-                    onTap: _hintsLeft > 0 ? _useHint : null,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                      decoration: BoxDecoration(
-                        color: Colors.amber.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
-                      ),
-                      child: Text(
-                        '💡 Hint ($_hintsLeft)',
-                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.amber),
+                    onTap: canUseHint ? _useHint : null,
+                    child: Opacity(
+                      opacity: canUseHint ? 1.0 : 0.45,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
+                        ),
+                        child: Text(
+                          '💡 Hint ($_hintsLeft)',
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.amber),
+                        ),
                       ),
                     ),
                   ),

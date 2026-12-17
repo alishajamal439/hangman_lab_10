@@ -224,6 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 children: Difficulty.values.map((diff) {
                   final active = _selectedDifficulty == diff;
+                  final label = diff == Difficulty.medium ? 'Medium' : diff.name[0].toUpperCase() + diff.name.substring(1);
                   return Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -237,7 +238,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             border: Border.all(color: active ? c.green : c.border, width: active ? 1.6 : 1),
                           ),
                           child: Text(
-                            diff.name[0].toUpperCase() + diff.name.substring(1),
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
@@ -275,7 +278,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () async {
                   await Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => GameScreen(pack: _selectedPack)),
+                    MaterialPageRoute(
+                      builder: (_) => GameScreen(
+                        pack: _selectedPack,
+                        difficulty: _selectedDifficulty,
+                      ),
+                    ),
                   );
                   setState(() {});
                 },
@@ -288,11 +296,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       BoxShadow(color: c.cyan.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 4)),
                     ],
                   ),
-                  child: const Column(
+                  child: Column(
                     children: [
-                      Text('START GAME', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: 1)),
-                      SizedBox(height: 2),
-                      Text('6 attempts per round • Includes hints', style: TextStyle(fontSize: 10.5, color: Colors.white70)),
+                      const Text('START GAME', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: 1)),
+                      const SizedBox(height: 2),
+                      Text(
+                        '6 attempts • ${GameStats.hintsForDifficulty(_selectedDifficulty)} hints on ${_selectedDifficulty.name}',
+                        style: const TextStyle(fontSize: 10.5, color: Colors.white70),
+                      ),
                     ],
                   ),
                 ),
@@ -336,7 +347,7 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: c.cardBg,
         title: Text('How to Play', style: TextStyle(color: c.textPrimary)),
         content: Text(
-          '• Switch between Word Guess (A-Z) and Number Guess (0-9).\n'
+          '• Easy: 2 hints • Medium: 1 hint • Hard: 0 hints (Bonus XP).\n'
           '• Read the Clue Banner to deduce letters or digits.\n'
           '• 6 wrong attempts complete the Hangman and end the round.',
           style: TextStyle(color: c.textSecondary, height: 1.4),

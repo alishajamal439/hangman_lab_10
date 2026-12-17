@@ -13,6 +13,7 @@ class ResultScreen extends StatelessWidget {
   final String timeTaken;
   final int gainedXp;
   final TopicPack pack;
+  final Difficulty difficulty;
 
   const ResultScreen({
     super.key,
@@ -24,6 +25,7 @@ class ResultScreen extends StatelessWidget {
     required this.timeTaken,
     required this.gainedXp,
     required this.pack,
+    this.difficulty = Difficulty.easy,
   });
 
   @override
@@ -237,7 +239,9 @@ class ResultScreen extends StatelessWidget {
                           onTap: () {
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (_) => GameScreen(pack: pack)),
+                              MaterialPageRoute(
+                                builder: (_) => GameScreen(pack: pack, difficulty: difficulty),
+                              ),
                             );
                           },
                           child: Container(
