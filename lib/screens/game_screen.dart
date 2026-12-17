@@ -44,7 +44,12 @@ class _GameScreenState extends State<GameScreen> {
 
       int gainedXp = 0;
       if (_isWon) {
-        gainedXp = GameStats.recordWin(wrongUsed: _wrongCount, maxWrong: _maxWrong);
+        gainedXp = GameStats.recordWin(
+          pack: widget.pack,
+          answer: _target,
+          wrongUsed: _wrongCount,
+          maxWrong: _maxWrong,
+        );
       } else {
         GameStats.recordLoss();
       }

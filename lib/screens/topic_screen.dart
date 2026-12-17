@@ -55,7 +55,7 @@ class _TopicScreenState extends State<TopicScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Words vs Numbers Filter Tabs
+              // Words vs Numbers Filter Tabs (Real Counts)
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
@@ -65,9 +65,9 @@ class _TopicScreenState extends State<TopicScreen> {
                 ),
                 child: Row(
                   children: [
-                    _filterTab('ALL PACKS', '4 topics', null, c),
-                    _filterTab('WORDS', '120 words', GameMode.word, c),
-                    _filterTab('NUMBERS', '90 levels', GameMode.number, c),
+                    _filterTab('ALL PACKS', '${allTopicPacks.length} topics', null, c),
+                    _filterTab('WORDS', '${GameStats.totalWordPuzzles()} words', GameMode.word, c),
+                    _filterTab('NUMBERS', '${GameStats.totalNumberPuzzles()} levels', GameMode.number, c),
                   ],
                 ),
               ),
@@ -122,7 +122,7 @@ class _TopicScreenState extends State<TopicScreen> {
                                         children: [
                                           _chip('${pack.difficultyLabel} • ${pack.countLabel}', Colors.amber, c),
                                           const SizedBox(width: 6),
-                                          _chip(pack.completedLabel, c.cyan, c),
+                                          _chip(GameStats.completedLabelFor(pack), c.cyan, c),
                                         ],
                                       ),
                                     ],

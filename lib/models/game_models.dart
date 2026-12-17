@@ -18,8 +18,6 @@ class TopicPack {
   final GameMode mode;
   final Difficulty difficulty;
   final String difficultyLabel;
-  final String countLabel;
-  final String completedLabel;
   final String iconEmoji;
   final List<PuzzleItem> puzzles;
 
@@ -30,11 +28,13 @@ class TopicPack {
     required this.mode,
     required this.difficulty,
     required this.difficultyLabel,
-    required this.countLabel,
-    required this.completedLabel,
     required this.iconEmoji,
     required this.puzzles,
   });
+
+  int get totalCount => puzzles.length;
+  String get countLabel =>
+      mode == GameMode.number ? '$totalCount Levels' : '$totalCount Words';
 }
 
 class GameStats {
@@ -48,19 +48,58 @@ class GameStats {
   static int level = 1;
   static String? _lastAnswer;
 
+  // Har topic ke jeete gaye unique puzzles track karne ke liye (0 se start)
+  static final Map<String, Set<String>> _solvedByPack = {};
+
   static double get levelProgress => (xp % 300) / 300.0;
 
+  static int solvedCountFor(TopicPack pack) {
+    return _solvedByPack[pack.id]?.length ?? 0;
+  }
+
+  static String completedLabelFor(TopicPack pack) {
+    return 'Completed: ${solvedCountFor(pack)}/${pack.totalCount}';
+  }
+
+  static int totalWordPuzzles() {
+    return allTopicPacks
+        .where((p) => p.mode == GameMode.word)
+        .fold(0, (sum, p) => sum + p.totalCount);
+  }
+
+  static int totalNumberPuzzles() {
+    return allTopicPacks
+        .where((p) => p.mode == GameMode.number)
+        .fold(0, (sum, p) => sum + p.totalCount);
+  }
+
   static PuzzleItem nextPuzzle(TopicPack pack) {
-    if (pack.puzzles.length == 1) {
-      return pack.puzzles.first;
+    final solved = _solvedByPack[pack.id] ?? {};
+    final unsolved = pack.puzzles
+        .where((p) => !solved.contains(p.answer.toUpperCase()))
+        .toList();
+
+    final pool = unsolved.isNotEmpty ? unsolved : pack.puzzles;
+    if (pool.length == 1) {
+      _lastAnswer = pool.first.answer;
+      return pool.first;
     }
-    final candidates = pack.puzzles.where((p) => p.answer != _lastAnswer).toList();
-    final picked = candidates[_random.nextInt(candidates.length)];
+
+    final candidates = pool.where((p) => p.answer != _lastAnswer).toList();
+    final finalPool = candidates.isNotEmpty ? candidates : pool;
+    final picked = finalPool[_random.nextInt(finalPool.length)];
     _lastAnswer = picked.answer;
     return picked;
   }
 
-  static int recordWin({required int wrongUsed, required int maxWrong}) {
+  static int recordWin({
+    required TopicPack pack,
+    required String answer,
+    required int wrongUsed,
+    required int maxWrong,
+  }) {
+    _solvedByPack.putIfAbsent(pack.id, () => <String>{}).add(answer.toUpperCase());
+
     streak += 1;
     if (streak > bestStreak) {
       bestStreak = streak;
@@ -93,8 +132,6 @@ const List<TopicPack> allTopicPacks = [
     mode: GameMode.word,
     difficulty: Difficulty.easy,
     difficultyLabel: 'Easy',
-    countLabel: '120 Words',
-    completedLabel: 'Completed: 42/120',
     iconEmoji: '🐶',
     puzzles: [
       PuzzleItem(answer: 'DOLPHIN', clue: 'Intelligent ocean mammal using echolocation'),
@@ -110,8 +147,6 @@ const List<TopicPack> allTopicPacks = [
     mode: GameMode.word,
     difficulty: Difficulty.medium,
     difficultyLabel: 'Medium',
-    countLabel: '85 Words',
-    completedLabel: 'Completed: 24/85',
     iconEmoji: '💻',
     puzzles: [
       PuzzleItem(answer: 'FLUTTER', clue: 'Cross-platform mobile UI framework by Google'),
@@ -127,8 +162,6 @@ const List<TopicPack> allTopicPacks = [
     mode: GameMode.number,
     difficulty: Difficulty.medium,
     difficultyLabel: 'Numbers',
-    countLabel: '90 Levels',
-    completedLabel: 'Completed: 31/90',
     iconEmoji: '🔢',
     puzzles: [
       PuzzleItem(answer: '357', clue: '3-Digit Odd Number between 300 and 400 • Sum of digits = 15'),
@@ -144,8 +177,6 @@ const List<TopicPack> allTopicPacks = [
     mode: GameMode.word,
     difficulty: Difficulty.hard,
     difficultyLabel: 'Hard',
-    countLabel: '110 Words',
-    completedLabel: 'Completed: 18/110',
     iconEmoji: '🎬',
     puzzles: [
       PuzzleItem(answer: 'INCEPTION', clue: 'Sci-fi dream heist movie directed by Christopher Nolan'),
