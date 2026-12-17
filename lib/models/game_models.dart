@@ -48,7 +48,6 @@ class GameStats {
   static int level = 1;
   static String? _lastAnswer;
 
-  // Har topic ke jeete gaye unique puzzles track karne ke liye (0 se start)
   static final Map<String, Set<String>> _solvedByPack = {};
 
   static double get levelProgress => (xp % 300) / 300.0;
@@ -138,6 +137,14 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: 'CHEETAH', clue: 'Fastest land animal on Earth'),
       PuzzleItem(answer: 'PENGUIN', clue: 'Flightless bird from the Southern Hemisphere'),
       PuzzleItem(answer: 'ELEPHANT', clue: 'Largest living land mammal with a trunk'),
+      PuzzleItem(answer: 'GIRAFFE', clue: 'Tallest land animal with a long neck'),
+      PuzzleItem(answer: 'KANGAROO', clue: 'Australian marsupial that hops in leaps'),
+      PuzzleItem(answer: 'OCTOPUS', clue: 'Eight-armed marine creature with three hearts'),
+      PuzzleItem(answer: 'FALCON', clue: 'Swift bird of prey known for diving speed'),
+      PuzzleItem(answer: 'PANDA', clue: 'Black-and-white bear that eats bamboo'),
+      PuzzleItem(answer: 'LEOPARD', clue: 'Spotted big cat skilled at climbing trees'),
+      PuzzleItem(answer: 'WHALE', clue: 'Giant marine mammal that sings underwater'),
+      PuzzleItem(answer: 'CAMEL', clue: 'Desert animal adapted to long journeys with little water'),
     ],
   ),
   TopicPack(
@@ -153,6 +160,14 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: 'PYTHON', clue: 'Popular snake-named programming language'),
       PuzzleItem(answer: 'WIDGET', clue: 'Core UI building block in Flutter'),
       PuzzleItem(answer: 'COMPILER', clue: 'Translates source code into machine code'),
+      PuzzleItem(answer: 'DATABASE', clue: 'Organized collection of structured data'),
+      PuzzleItem(answer: 'ALGORITHM', clue: 'Step-by-step procedure for solving a problem'),
+      PuzzleItem(answer: 'VARIABLE', clue: 'Named storage location holding a value in code'),
+      PuzzleItem(answer: 'FIREWALL', clue: 'Network security system monitoring traffic'),
+      PuzzleItem(answer: 'BROWSER', clue: 'Software used to view websites like Chrome'),
+      PuzzleItem(answer: 'KERNEL', clue: 'Core component of an operating system'),
+      PuzzleItem(answer: 'ROUTER', clue: 'Device that forwards data packets across networks'),
+      PuzzleItem(answer: 'SYNTAX', clue: 'Set of rules defining valid code structure'),
     ],
   ),
   TopicPack(
@@ -168,6 +183,14 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: '482', clue: '3-Digit Even Number • First digit is half of second digit'),
       PuzzleItem(answer: '719', clue: '3-Digit Prime Number • Starts with 7, ends with 9'),
       PuzzleItem(answer: '256', clue: '3-Digit Power of 2 • Equal to 2 raised to 8'),
+      PuzzleItem(answer: '144', clue: 'Square of 12 • 12 x 12'),
+      PuzzleItem(answer: '625', clue: 'Square of 25 • Ends with 25'),
+      PuzzleItem(answer: '512', clue: '2 raised to the power of 9 • 2^9'),
+      PuzzleItem(answer: '900', clue: 'Square of 30 • Largest 3-digit exact square'),
+      PuzzleItem(answer: '125', clue: 'Cube of 5 • 5 x 5 x 5'),
+      PuzzleItem(answer: '216', clue: 'Cube of 6 • 6 x 6 x 6'),
+      PuzzleItem(answer: '343', clue: 'Cube of 7 • 7 x 7 x 7'),
+      PuzzleItem(answer: '729', clue: 'Cube of 9 and square of 27'),
     ],
   ),
   TopicPack(
@@ -183,6 +206,14 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: 'PAKISTAN', clue: 'Home to K2 and the Indus River'),
       PuzzleItem(answer: 'AVATAR', clue: 'Highest-grossing sci-fi film set on Pandora'),
       PuzzleItem(answer: 'SATURN', clue: 'Gas giant famous for its bright ring system'),
+      PuzzleItem(answer: 'GLADIATOR', clue: 'Roman arena epic starring Maximus'),
+      PuzzleItem(answer: 'EVEREST', clue: 'Highest mountain peak above sea level'),
+      PuzzleItem(answer: 'SAHARA', clue: 'Largest hot desert in the world'),
+      PuzzleItem(answer: 'TITANIC', clue: 'Famous 1912 ship and 1997 romance film'),
+      PuzzleItem(answer: 'ATLANTIC', clue: 'Second-largest ocean separating Americas from Europe'),
+      PuzzleItem(answer: 'JUPITER', clue: 'Largest planet in our solar system'),
+      PuzzleItem(answer: 'AMAZON', clue: 'South American river basin with vast rainforest'),
+      PuzzleItem(answer: 'OSCAR', clue: 'Prestigious Academy Award statuette in cinema'),
     ],
   ),
 ];

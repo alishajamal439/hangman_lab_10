@@ -15,7 +15,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   GameMode _selectedMode = GameMode.word;
   Difficulty _selectedDifficulty = Difficulty.easy;
-  TopicPack _selectedPack = allTopicPacks[1]; // Tech & Coding default
+  TopicPack _selectedPack = allTopicPacks[1];
 
   void _onModeChanged(GameMode mode) {
     setState(() {
@@ -35,7 +35,6 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Top Status Bar: (?) LAB #10 + Theme Toggle
               Row(
                 children: [
                   GestureDetector(
@@ -60,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       border: Border.all(color: c.border),
                     ),
                     child: Text(
-                      'LAB #10',
+                      'ARCADE',
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: c.textPrimary),
                     ),
                   ),
@@ -70,7 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 14),
 
-              // Hero Brand Block (Neon Gallows Logo + HANGMAN Title)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -106,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           border: Border.all(color: c.border),
                         ),
                         child: Text(
-                          'Lab Edition • Practical 10',
+                          'Neon Edition • Classic',
                           style: TextStyle(fontSize: 10, color: c.textSecondary),
                         ),
                       ),
@@ -116,7 +114,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 16),
 
-              // WORD GUESS vs NUMBER GUESS Segmented Pill
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
@@ -133,7 +130,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 16),
 
-              // CHOOSE CATEGORY Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -163,7 +159,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 10),
 
-              // 2x2 Category Cards Grid
               Expanded(
                 child: GridView.count(
                   crossAxisCount: 2,
@@ -221,7 +216,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              // DIFFICULTY LEVEL
               Text(
                 'DIFFICULTY LEVEL',
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: c.textSecondary, letterSpacing: 0.8),
@@ -259,7 +253,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Current Streak & Best Score Card
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
                 decoration: BoxDecoration(
@@ -270,7 +263,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Text('🔥 Current Streak: ${GameStats.streak}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textPrimary)),
+                    Text('🔥 Streak: ${GameStats.streak}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textPrimary)),
                     Container(width: 1, height: 16, color: c.border),
                     Text('🏆 Best Score: ${GameStats.bestScore}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textPrimary)),
                   ],
@@ -278,7 +271,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Gradient START GAME CTA Button
               GestureDetector(
                 onTap: () async {
                   await Navigator.push(
@@ -342,7 +334,7 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: c.cardBg,
-        title: Text('Hangman Lab Rules', style: TextStyle(color: c.textPrimary)),
+        title: Text('How to Play', style: TextStyle(color: c.textPrimary)),
         content: Text(
           '• Switch between Word Guess (A-Z) and Number Guess (0-9).\n'
           '• Read the Clue Banner to deduce letters or digits.\n'
