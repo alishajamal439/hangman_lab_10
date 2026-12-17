@@ -11,6 +11,7 @@ class ResultScreen extends StatelessWidget {
   final int wrongUsed;
   final int maxWrong;
   final String timeTaken;
+  final int gainedXp;
   final TopicPack pack;
 
   const ResultScreen({
@@ -21,6 +22,7 @@ class ResultScreen extends StatelessWidget {
     required this.wrongUsed,
     required this.maxWrong,
     required this.timeTaken,
+    required this.gainedXp,
     required this.pack,
   });
 
@@ -41,7 +43,6 @@ class ResultScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Top Bar
                     Row(
                       children: [
                         GestureDetector(
@@ -73,7 +74,6 @@ class ResultScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
 
-                    // Center Trophy (Victory) or Full Red Hangman (Game Over)
                     if (isWin)
                       Column(
                         children: [
@@ -130,7 +130,6 @@ class ResultScreen extends StatelessWidget {
                       ),
                     const SizedBox(height: 12),
 
-                    // Revealed Answer Box
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
@@ -177,7 +176,6 @@ class ResultScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
 
-                    // 2x2 Stats Cards
                     GridView.count(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -186,8 +184,8 @@ class ResultScreen extends StatelessWidget {
                       crossAxisSpacing: 8,
                       childAspectRatio: 2.5,
                       children: [
-                        _statTile('🔥 Streak', isWin ? '${GameStats.streak} Wins in a Row' : 'Streak Ended', c),
-                        _statTile('⭐ Score', isWin ? '+150 XP' : '${GameStats.score} pts', c),
+                        _statTile('🔥 Streak', isWin ? '${GameStats.streak} Wins in a Row' : 'Streak Reset (0)', c),
+                        _statTile('⭐ Score', isWin ? '+$gainedXp XP' : '${GameStats.score} pts', c),
                         _statTile('❤️ Lives Left', '${maxWrong - wrongUsed} / $maxWrong Remaining', c),
                         _statTile('⏱️ Time', timeTaken, c),
                       ],
@@ -212,7 +210,7 @@ class ResultScreen extends StatelessWidget {
                                   style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: c.textPrimary),
                                 ),
                                 Text(
-                                  '+150 XP',
+                                  '+$gainedXp XP',
                                   style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: c.green),
                                 ),
                               ],
@@ -233,7 +231,6 @@ class ResultScreen extends StatelessWidget {
                     ],
                     const SizedBox(height: 12),
 
-                    // Primary & Secondary Buttons
                     Column(
                       children: [
                         GestureDetector(

@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/game_models.dart';
@@ -23,8 +22,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void initState() {
     super.initState();
-    final random = Random();
-    _currentPuzzle = widget.pack.puzzles[random.nextInt(widget.pack.puzzles.length)];
+    _currentPuzzle = GameStats.nextPuzzle(widget.pack);
     _startTime = DateTime.now();
   }
 
@@ -44,14 +42,11 @@ class _GameScreenState extends State<GameScreen> {
       final elapsed = DateTime.now().difference(_startTime);
       final timeStr = '${elapsed.inMinutes}:${(elapsed.inSeconds % 60).toString().padLeft(2, '0')} min';
 
+      int gainedXp = 0;
       if (_isWon) {
-        GameStats.streak += 1;
-        GameStats.score += 150;
-        if (GameStats.score > GameStats.bestScore) {
-          GameStats.bestScore = GameStats.score;
-        }
+        gainedXp = GameStats.recordWin(wrongUsed: _wrongCount, maxWrong: _maxWrong);
       } else {
-        GameStats.streak = 0;
+        GameStats.recordLoss();
       }
 
       Future.delayed(const Duration(milliseconds: 500), () {
@@ -66,6 +61,7 @@ class _GameScreenState extends State<GameScreen> {
               wrongUsed: _wrongCount,
               maxWrong: _maxWrong,
               timeTaken: timeStr,
+              gainedXp: gainedXp,
               pack: widget.pack,
             ),
           ),
@@ -95,7 +91,6 @@ class _GameScreenState extends State<GameScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           child: Column(
             children: [
-              // Top AppBar Row
               Row(
                 children: [
                   GestureDetector(
@@ -146,7 +141,6 @@ class _GameScreenState extends State<GameScreen> {
               ),
               const SizedBox(height: 10),
 
-              // Score | Streak | Hearts Row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -175,7 +169,6 @@ class _GameScreenState extends State<GameScreen> {
               ),
               const SizedBox(height: 10),
 
-              // Gallows & Clue Container
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
@@ -213,7 +206,6 @@ class _GameScreenState extends State<GameScreen> {
 
               const Spacer(),
 
-              // Secret Word / Digit Slots
               Wrap(
                 spacing: isWord ? 6 : 12,
                 runSpacing: 8,
@@ -252,7 +244,6 @@ class _GameScreenState extends State<GameScreen> {
 
               const Spacer(),
 
-              // Bottom Keypad Container
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(

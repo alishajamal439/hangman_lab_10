@@ -1,3 +1,5 @@
+import 'dart:math';
+
 enum GameMode { word, number }
 
 enum Difficulty { easy, medium, hard }
@@ -36,11 +38,51 @@ class TopicPack {
 }
 
 class GameStats {
-  static int score = 240;
-  static int streak = 3;
-  static int bestScore = 1240;
-  static int level = 4;
-  static double levelProgress = 0.72;
+  static final Random _random = Random();
+
+  static int score = 0;
+  static int streak = 0;
+  static int bestStreak = 0;
+  static int bestScore = 0;
+  static int xp = 0;
+  static int level = 1;
+  static String? _lastAnswer;
+
+  static double get levelProgress => (xp % 300) / 300.0;
+
+  static PuzzleItem nextPuzzle(TopicPack pack) {
+    if (pack.puzzles.length == 1) {
+      return pack.puzzles.first;
+    }
+    final candidates = pack.puzzles.where((p) => p.answer != _lastAnswer).toList();
+    final picked = candidates[_random.nextInt(candidates.length)];
+    _lastAnswer = picked.answer;
+    return picked;
+  }
+
+  static int recordWin({required int wrongUsed, required int maxWrong}) {
+    streak += 1;
+    if (streak > bestStreak) {
+      bestStreak = streak;
+    }
+
+    final livesBonus = (maxWrong - wrongUsed) * 25;
+    final streakBonus = streak * 20;
+    final gained = 100 + livesBonus + streakBonus;
+
+    score += gained;
+    xp += gained;
+    level = (xp ~/ 300) + 1;
+
+    if (score > bestScore) {
+      bestScore = score;
+    }
+    return gained;
+  }
+
+  static void recordLoss() {
+    streak = 0;
+  }
 }
 
 const List<TopicPack> allTopicPacks = [
@@ -58,6 +100,7 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: 'DOLPHIN', clue: 'Intelligent ocean mammal using echolocation'),
       PuzzleItem(answer: 'CHEETAH', clue: 'Fastest land animal on Earth'),
       PuzzleItem(answer: 'PENGUIN', clue: 'Flightless bird from the Southern Hemisphere'),
+      PuzzleItem(answer: 'ELEPHANT', clue: 'Largest living land mammal with a trunk'),
     ],
   ),
   TopicPack(
@@ -74,6 +117,7 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: 'FLUTTER', clue: 'Cross-platform mobile UI framework by Google'),
       PuzzleItem(answer: 'PYTHON', clue: 'Popular snake-named programming language'),
       PuzzleItem(answer: 'WIDGET', clue: 'Core UI building block in Flutter'),
+      PuzzleItem(answer: 'COMPILER', clue: 'Translates source code into machine code'),
     ],
   ),
   TopicPack(
@@ -90,6 +134,7 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: '357', clue: '3-Digit Odd Number between 300 and 400 • Sum of digits = 15'),
       PuzzleItem(answer: '482', clue: '3-Digit Even Number • First digit is half of second digit'),
       PuzzleItem(answer: '719', clue: '3-Digit Prime Number • Starts with 7, ends with 9'),
+      PuzzleItem(answer: '256', clue: '3-Digit Power of 2 • Equal to 2 raised to 8'),
     ],
   ),
   TopicPack(
@@ -106,6 +151,7 @@ const List<TopicPack> allTopicPacks = [
       PuzzleItem(answer: 'INCEPTION', clue: 'Sci-fi dream heist movie directed by Christopher Nolan'),
       PuzzleItem(answer: 'PAKISTAN', clue: 'Home to K2 and the Indus River'),
       PuzzleItem(answer: 'AVATAR', clue: 'Highest-grossing sci-fi film set on Pandora'),
+      PuzzleItem(answer: 'SATURN', clue: 'Gas giant famous for its bright ring system'),
     ],
   ),
 ];
